@@ -1,1 +1,139 @@
-local v0=game:GetService("Players");local v1=game:GetService("RunService");local v2=game:GetService("TweenService");local v3=game:GetService("UserInputService");local v4=v0.LocalPlayer;local v5={Speed=0.23,UseSpeed=false,UseItems=true,UsePlayers=false,AutoFarm=false,FarmSpeed=20 + 105 };local v6={};if v4.PlayerGui:FindFirstChild("VodkaCC_V30") then v4.PlayerGui.VodkaCC_V30:Destroy();end local v7=Instance.new("ScreenGui",v4.PlayerGui);v7.Name="VodkaCC_V30";v7.ResetOnSpawn=false;local v10=Instance.new("Frame",v7);v10.Size=UDim2.new(0 -0 ,182 + 38 ,1180 -(1123 + 57) ,753 -473 );v10.Position=UDim2.new(0.05 -0 ,0 + 0 ,997.4 -(915 + 82) ,1930 -(1869 + 61) );v10.BackgroundColor3=Color3.fromRGB(3 + 7 ,28 -18 ,6 + 4 );v10.Active=true;v10.Draggable=true;Instance.new("UICorner",v10);local v16=Instance.new("TextButton",v10);v16.Size=UDim2.new(0,39 -9 ,1187 -(1069 + 118) ,68 -38 );v16.Position=UDim2.new(1 -0 , -(7 + 28),0,8 -3 );v16.Text="X";v16.TextColor3=Color3.new(1 + 0 ,1474 -(1329 + 145) ,0);v16.BackgroundColor3=Color3.fromRGB(991 -(140 + 831) ,811 -(368 + 423) ,20);Instance.new("UICorner",v16);v16.MouseButton1Click:Connect(function() local v24=0;while true do if (v24==(0 -0)) then v7:Destroy();v5.AutoFarm=false;break;end end end);local function v22(v25,v26,v27) local v28=718 -(15 + 703) ;local v29;while true do if (v28==(18 -(10 + 8))) then v29=Instance.new("TextButton",v10);v29.Size=UDim2.new(0.9 -0 ,442 -(416 + 26) ,0 -0 ,40);v28=689 -(198 + 490) ;end if (v28==(13 -10)) then v29.Font=Enum.Font.GothamBold;Instance.new("UICorner",v29);v28=2 + 2 ;end if (v28==(1 -0)) then v29.Position=UDim2.new(438.05 -(145 + 293) ,0 -0 ,1262 -(1091 + 171) ,v26);v29.Text=v25;v28=432 -(44 + 386) ;end if (v28==(12 -8)) then v29.MouseButton1Click:Connect(function() v27(v29);end);return v29;end if (v28==(1488 -(998 + 488))) then v29.BackgroundColor3=Color3.fromRGB(30,10 + 20 ,30);v29.TextColor3=Color3.new(1,1 + 0 ,773 -(201 + 571) );v28=1141 -(116 + 1022) ;end end end v22("SPEED: OFF",208 -158 ,function(v30) local v31=0 + 0 ;while true do if (0==v31) then v5.UseSpeed= not v5.UseSpeed;v30.Text=(v5.UseSpeed and "SPEED: ON") or "SPEED: OFF" ;break;end end end);v22("ITEM ESP: ON",365 -265 ,function(v32) v5.UseItems= not v5.UseItems;v32.Text=(v5.UseItems and "ITEM ESP: ON") or "ITEM ESP: OFF" ;end);v22("PLAYER ESP: OFF",532 -382 ,function(v35) local v36=0 + 0 ;while true do if (v36==(202 -(14 + 188))) then v5.UsePlayers= not v5.UsePlayers;v35.Text=(v5.UsePlayers and "PLAYER ESP: ON") or "PLAYER ESP: OFF" ;break;end end end);v22("AUTO FARM: OFF",200,function(v37) local v38=859 -(814 + 45) ;while true do if (v38==(2 -1)) then v6={};break;end if ((0 + 0)==v38) then v5.AutoFarm= not v5.AutoFarm;v37.Text=(v5.AutoFarm and "AUTO FARM: ON") or "AUTO FARM: OFF" ;v38=1 + 0 ;end end end);local function v23(v39,v40,v41,v42) if v39:FindFirstChild("VodkaTag") then local v65=v39.VodkaTag:FindFirstChildOfClass("BillboardGui");if v65 then v65.Enabled=(v42 and v5.UsePlayers) or ( not v42 and v5.UseItems) ;end return;end local v43=Instance.new("Folder",v39);v43.Name="VodkaTag";local v45=Instance.new("BillboardGui",v43);v45.AlwaysOnTop=true;v45.Size=UDim2.new(0 + 0 ,116 + 4 ,885 -(261 + 624) ,47 -17 );v45.Adornee=v39;local v49=Instance.new("TextLabel",v45);v49.Size=UDim2.new(1 -0 ,1080 -(1020 + 60) ,1,0 + 0 );v49.BackgroundTransparency=1424 -(630 + 793) ;v49.TextColor3=v41;v49.Font=Enum.Font.GothamBold;v49.TextSize=37 -26 ;task.spawn(function() while v39 and v39.Parent and v7.Parent  do local v66=0;local v67;while true do if (v66==(0 + 0)) then v67=v4.Character and v4.Character:FindFirstChild("HumanoidRootPart") ;if v67 then local v99=(v39:IsA("Model") and v39:GetModelCFrame().Position) or v39.Position ;v49.Text=v40   .. " ["   .. math.floor((v67.Position-v99).Magnitude)   .. "m]" ;end v66=2 -1 ;end if (v66==(4 -3)) then v45.Enabled=(v42 and v5.UsePlayers) or ( not v42 and v5.UseItems) ;task.wait(1);break;end end end end);end task.spawn(function() while task.wait(0.2 + 0 ) do if ( not v5.AutoFarm or  not v7.Parent) then continue;end local v59=v4.Character and v4.Character:FindFirstChild("HumanoidRootPart") ;if  not v59 then continue;end local v60=workspace:FindFirstChild("Item_Spawns") and workspace.Item_Spawns:FindFirstChild("Items") ;local v61=nil;local v62=math.huge;if v60 then local v86=0 -0 ;local v87;while true do if (v86==(1748 -(760 + 987))) then for v101,v102 in pairs(v87) do local v103=v102:FindFirstChildWhichIsA("ProximityPrompt",true);if (v103 and  not v6[v102]) then local v107=1913 -(1789 + 124) ;local v108;while true do if (v107==(766 -(745 + 21))) then v108=(v59.Position-v102:GetModelCFrame().Position).Magnitude;if (v108<v62) then v62=v108;v61=v102;end break;end end end end break;end if (v86==(0 -0)) then v87=v60:GetChildren();if ( #v87==0) then local v105=0 + 0 ;while true do if (v105==(1666 -(970 + 695))) then continue;break;end if (v105==(0 -0)) then v59.CFrame=v59.CFrame * CFrame.new(math.random( -(2010 -(582 + 1408)),78 -58 ),346 -246 ,math.random( -(1 + 19),16 + 4 )) ;task.wait(1056 -(87 + 968) );v105=1 -0 ;end end end v86=4 -3 ;end end end if v61 then local v88=v61:GetModelCFrame();local v89=v2:Create(v59,TweenInfo.new((v59.Position-v88.Position).Magnitude/v5.FarmSpeed ,Enum.EasingStyle.Linear),{CFrame=v88});v89:Play();local v90=tick();repeat task.wait();until ((v59.Position-v88.Position).Magnitude<(786 -(162 + 618))) or ((tick() -v90)>(4 + 1)) or  not v5.AutoFarm  if (v5.AutoFarm and ((v59.Position-v88.Position).Magnitude<(10 + 0))) then local v95=0 -0 ;while true do if (v95==(1413 -(447 + 966))) then fireproximityprompt(v61:FindFirstChildWhichIsA("ProximityPrompt",true));task.wait(0.1 -0 );v95=1 + 0 ;end if (v95==(1818 -(1703 + 114))) then v6[v61]=true;break;end end end v89:Cancel();end end end);v1.Heartbeat:Connect(function() if  not v7.Parent then return;end for v63,v64 in pairs(v0:GetPlayers()) do if ((v64~=v4) and v64.Character and v64.Character:FindFirstChild("HumanoidRootPart")) then v23(v64.Character.HumanoidRootPart,v64.DisplayName,Color3.new(702 -(376 + 325) ,1 + 0 ,1 -0 ),true);end end local v56=workspace:FindFirstChild("Item_Spawns") and workspace.Item_Spawns:FindFirstChild("Items") ;if v56 then for v91,v92 in pairs(v56:GetChildren()) do if v92:IsA("Model") then local v96=0 -0 ;local v97;while true do if (v96==(0 -0)) then v97=v92:FindFirstChildWhichIsA("ProximityPrompt",true);v23(v92,(v97 and v97.ObjectText:upper()) or "ITEM" ,Color3.new(1 + 0 ,2 -1 ,14 -(9 + 5) ),false);break;end end end end end if (v5.UseSpeed and v4.Character and v4.Character:FindFirstChild("HumanoidRootPart")) then local v68=376 -(85 + 291) ;local v69;local v70;while true do if (v68==(0 + 0)) then v69,v70=v4.Character.HumanoidRootPart,v4.Character:FindFirstChildOfClass("Humanoid");if (v70 and (v70.MoveDirection.Magnitude>0)) then v69.CFrame=v69.CFrame + (v70.MoveDirection * v5.Speed) ;end break;end end end end);v3.InputBegan:Connect(function(v57,v58) if ( not v58 and (v57.KeyCode==Enum.KeyCode.Insert)) then v10.Visible= not v10.Visible;end end);
+-- [[ VODKA.CC OFFICIAL V30 : REPAIRED RADAR & FULL ESP ]] --
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local LocalPlayer = Players.LocalPlayer
+
+local Config = { 
+    Speed = 0.23, 
+    UseSpeed = false, 
+    UseItems = true, 
+    UsePlayers = false,
+    AutoFarm = false,
+    FarmSpeed = 125 
+}
+
+local IgnoreList = {}
+
+-- [[ ИНТЕРФЕЙС ]] --
+if LocalPlayer.PlayerGui:FindFirstChild("VodkaCC_V30") then LocalPlayer.PlayerGui.VodkaCC_V30:Destroy() end
+local SG = Instance.new("ScreenGui", LocalPlayer.PlayerGui) SG.Name = "VodkaCC_V30" SG.ResetOnSpawn = false
+local Main = Instance.new("Frame", SG) Main.Size = UDim2.new(0, 220, 0, 280) Main.Position = UDim2.new(0.05, 0, 0.4, 0)
+Main.BackgroundColor3 = Color3.fromRGB(10, 10, 10) Main.Active = true Main.Draggable = true Instance.new("UICorner", Main)
+
+local CloseBtn = Instance.new("TextButton", Main) CloseBtn.Size = UDim2.new(0, 30, 0, 30) CloseBtn.Position = UDim2.new(1, -35, 0, 5)
+CloseBtn.Text = "X" CloseBtn.TextColor3 = Color3.new(1,0,0) CloseBtn.BackgroundColor3 = Color3.fromRGB(20,20,20) Instance.new("UICorner", CloseBtn)
+CloseBtn.MouseButton1Click:Connect(function() SG:Destroy() Config.AutoFarm = false end)
+
+local function CreateBtn(txt, pos, cb)
+    local b = Instance.new("TextButton", Main) b.Size = UDim2.new(0.9, 0, 0, 40) b.Position = UDim2.new(0.05, 0, 0, pos)
+    b.Text = txt b.BackgroundColor3 = Color3.fromRGB(30, 30, 30) b.TextColor3 = Color3.new(1, 1, 1) b.Font = Enum.Font.GothamBold Instance.new("UICorner", b)
+    b.MouseButton1Click:Connect(function() cb(b) end) return b
+end
+
+CreateBtn("SPEED: OFF", 50, function(b) Config.UseSpeed = not Config.UseSpeed b.Text = Config.UseSpeed and "SPEED: ON" or "SPEED: OFF" end)
+CreateBtn("ITEM ESP: ON", 100, function(b) Config.UseItems = not Config.UseItems b.Text = Config.UseItems and "ITEM ESP: ON" or "ITEM ESP: OFF" end)
+CreateBtn("PLAYER ESP: OFF", 150, function(b) Config.UsePlayers = not Config.UsePlayers b.Text = Config.UsePlayers and "PLAYER ESP: ON" or "PLAYER ESP: OFF" end)
+CreateBtn("AUTO FARM: OFF", 200, function(b) Config.AutoFarm = not Config.AutoFarm b.Text = Config.AutoFarm and "AUTO FARM: ON" or "AUTO FARM: OFF" IgnoreList = {} end)
+
+-- [[ ESP SYSTEM (ГЛОБАЛЬНАЯ) ]] --
+local function ApplyESP(obj, text, color, isPlayer)
+    if obj:FindFirstChild("VodkaTag") then 
+        local tag = obj.VodkaTag:FindFirstChildOfClass("BillboardGui")
+        if tag then tag.Enabled = isPlayer and Config.UsePlayers or (not isPlayer and Config.UseItems) end
+        return 
+    end
+    local f = Instance.new("Folder", obj) f.Name = "VodkaTag"
+    local b = Instance.new("BillboardGui", f) b.AlwaysOnTop = true b.Size = UDim2.new(0,120,0,30) b.Adornee = obj
+    local l = Instance.new("TextLabel", b) l.Size = UDim2.new(1,0,1,0) l.BackgroundTransparency = 1 l.TextColor3 = color l.Font = Enum.Font.GothamBold l.TextSize = 11
+    
+    task.spawn(function()
+        while obj and obj.Parent and SG.Parent do
+            local myHrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+            if myHrp then
+                local pos = obj:IsA("Model") and obj:GetModelCFrame().Position or obj.Position
+                l.Text = text .. " [" .. math.floor((myHrp.Position - pos).Magnitude) .. "m]"
+            end
+            b.Enabled = isPlayer and Config.UsePlayers or (not isPlayer and Config.UseItems)
+            task.wait(1)
+        end
+    end)
+end
+
+-- [[ АВТОФАРМ 2.0 (БЕЗ ТУПНЯКОВ) ]] --
+task.spawn(function()
+    while task.wait(0.2) do
+        if not Config.AutoFarm or not SG.Parent then continue end
+        local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+        if not hrp then continue end
+
+        local itemsFolder = workspace:FindFirstChild("Item_Spawns") and workspace.Item_Spawns:FindFirstChild("Items")
+        local target = nil
+        local minDist = math.huge
+
+        if itemsFolder then
+            local children = itemsFolder:GetChildren()
+            if #children == 0 then -- Если предметов вообще нет, только тогда взлетаем
+                hrp.CFrame = hrp.CFrame * CFrame.new(math.random(-20,20), 100, math.random(-20,20))
+                task.wait(1)
+                continue
+            end
+
+            for _, item in pairs(children) do
+                local p = item:FindFirstChildWhichIsA("ProximityPrompt", true)
+                if p and not IgnoreList[item] then
+                    local d = (hrp.Position - item:GetModelCFrame().Position).Magnitude
+                    if d < minDist then minDist = d target = item end
+                end
+            end
+        end
+
+        if target then
+            local tPos = target:GetModelCFrame()
+            local tween = TweenService:Create(hrp, TweenInfo.new((hrp.Position - tPos.Position).Magnitude / Config.FarmSpeed, Enum.EasingStyle.Linear), {CFrame = tPos})
+            tween:Play()
+            
+            local s = tick()
+            repeat task.wait() until (hrp.Position - tPos.Position).Magnitude < 6 or (tick() - s) > 5 or not Config.AutoFarm
+            
+            if Config.AutoFarm and (hrp.Position - tPos.Position).Magnitude < 10 then
+                fireproximityprompt(target:FindFirstChildWhichIsA("ProximityPrompt", true))
+                task.wait(0.1)
+                IgnoreList[target] = true
+            end
+            tween:Cancel()
+        end
+    end
+end)
+
+-- [[ ГЛАВНЫЙ ЦИКЛ ОБНОВЛЕНИЯ ]] --
+RunService.Heartbeat:Connect(function()
+    if not SG.Parent then return end
+    
+    -- ESP Игроков
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            ApplyESP(p.Character.HumanoidRootPart, p.DisplayName, Color3.new(1, 1, 1), true)
+        end
+    end
+    
+    -- ESP Предметов
+    local items = workspace:FindFirstChild("Item_Spawns") and workspace.Item_Spawns:FindFirstChild("Items")
+    if items then
+        for _, m in pairs(items:GetChildren()) do
+            if m:IsA("Model") then
+                local p = m:FindFirstChildWhichIsA("ProximityPrompt", true)
+                ApplyESP(m, (p and p.ObjectText:upper() or "ITEM"), Color3.new(1, 1, 0), false)
+            end
+        end
+    end
+
+    -- Спидхак
+    if Config.UseSpeed and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart") then
+        local hrp, hum = LocalPlayer.Character.HumanoidRootPart, LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+        if hum and hum.MoveDirection.Magnitude > 0 then hrp.CFrame = hrp.CFrame + (hum.MoveDirection * Config.Speed) end
+    end
+end)
+
+UserInputService.InputBegan:Connect(function(i, g) if not g and i.KeyCode == Enum.KeyCode.Insert then Main.Visible = not Main.Visible end end)
